@@ -1,0 +1,71 @@
+name: CI - test, evaluate, gate, monitor
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*.*.*"]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  PYTHONIOENCODING: utf-8
+  MLFLOW_DISABLE_AGENT_HINT: "1"
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Verify training data is reproducible (data version)
+        run: |
+          python -m pipeline.generate_data
+          git diff --exit-code data/train.csv
+
+      - name: Tests (pytest)
+        run: python -m pytest -v --junitxml=reports/ci/junit.xml
+
+      - name: Train baseline and candidate (tracked in MLflow)
+        run: |
+          python -m pipeline.train --version 1.0.0
+          python -m pipeline.train --version 1.1.0
+          python -m pipeline.compare_runs
+
+      - name: Release gate - production model (must pass)
+        run: python -m pipeline.evaluate --version "$(python -c "import json;print(json.load(open('models/registry.json'))['production'])")" --gate
+
+      - name: Release gate - candidate v1.1.0 (expected to be BLOCKED)
+        run: |
+          set +e
+          python -m pipeline.release promote 1.1.0
+          code=$?
+          set -e
+          if [ "$code" -eq 0 ]; then echo "::error::Candidate v1.1.0 unexpectedly passed the release gate"; exit 1; fi
+          echo "::warning::Release gate BLOCKED candidate v1.1.0 and rolled back to the last known-good version"
+
+      - name: Recovery checks after rollback
+        run: |
+          python -m pipeline.release recovery-check
+          python -m pipeline.release status
+
+      - name: Monitoring simulation (150 requests) and alert/drift analysis
+        run: |
+          python -m monitoring.simulate
+          python -m monitoring.analyze
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: |
+            reports/
+            logs/

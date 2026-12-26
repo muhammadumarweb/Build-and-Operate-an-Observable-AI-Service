@@ -1,0 +1,241 @@
+Local CI run 2026-12-24T19:36:55+00:00  python=3.11.9
+
+====================================================================================================
+$ -m pipeline.generate_data
+# step: Regenerate training data (deterministic) | exit=0 | PASS | 0.1s
+====================================================================================================
+wrote 700 rows (synthetic-v1.0) -> D:\PSEB AI Bootcamp\Build and Operate an Observable AI Service\data\train.csv
+
+====================================================================================================
+$ git diff --exit-code --stat data/train.csv
+# step: Verify training data unchanged (data version) | exit=0 | PASS | 0.0s
+====================================================================================================
+
+====================================================================================================
+$ -m pytest -v --junitxml=reports/ci/junit.xml
+# step: Unit + integration tests (pytest) | exit=0 | PASS | 17.8s
+====================================================================================================
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- D:\PSEB AI Bootcamp\Build and Operate an Observable AI Service\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\PSEB AI Bootcamp\Build and Operate an Observable AI Service
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 41 items
+
+tests/test_api.py::test_health_ok PASSED                                 [  2%]
+tests/test_api.py::test_version_endpoint_reports_lineage PASSED          [  4%]
+tests/test_api.py::test_predict_valid[I was charged twice for my premium subscription-billing] PASSED [  7%]
+tests/test_api.py::test_predict_valid[I forgot my password and can't log in-account] PASSED [  9%]
+tests/test_api.py::test_predict_valid[where is my order 88213-shipping] PASSED [ 12%]
+tests/test_api.py::test_predict_valid[the app keeps crashing when I open settings-technical] PASSED [ 14%]
+tests/test_api.py::test_predict_valid[please cancel my membership-cancellation] PASSED [ 17%]
+tests/test_api.py::test_predict_invalid_returns_422[payload0] PASSED     [ 19%]
+tests/test_api.py::test_predict_invalid_returns_422[payload1] PASSED     [ 21%]
+tests/test_api.py::test_predict_invalid_returns_422[payload2] PASSED     [ 24%]
+tests/test_api.py::test_predict_invalid_returns_422[payload3] PASSED     [ 26%]
+tests/test_api.py::test_predict_invalid_returns_422[payload4] PASSED     [ 29%]
+tests/test_api.py::test_predict_invalid_returns_422[payload5] PASSED     [ 31%]
+tests/test_api.py::test_predict_invalid_returns_422[payload6] PASSED     [ 34%]
+tests/test_api.py::test_predict_invalid_returns_422[payload7] PASSED     [ 36%]
+tests/test_api.py::test_predict_invalid_returns_422[payload8] PASSED     [ 39%]
+tests/test_api.py::test_malformed_json_returns_422 PASSED                [ 41%]
+tests/test_api.py::test_unknown_route_404 PASSED                         [ 43%]
+tests/test_api.py::test_request_id_is_propagated PASSED                  [ 46%]
+tests/test_api.py::test_every_request_is_logged_with_required_fields PASSED [ 48%]
+tests/test_api.py::test_injected_fault_returns_500_and_is_logged PASSED  [ 51%]
+tests/test_api.py::test_candidate_version_can_be_served PASSED           [ 53%]
+tests/test_api.py::test_missing_model_reports_unhealthy PASSED           [ 56%]
+tests/test_data_and_eval.py::test_data_generation_is_deterministic PASSED [ 58%]
+tests/test_data_and_eval.py::test_committed_training_data_matches_generator PASSED [ 60%]
+tests/test_data_and_eval.py::test_golden_dataset_integrity PASSED        [ 63%]
+tests/test_data_and_eval.py::test_golden_set_does_not_leak_into_training_data PASSED [ 65%]
+tests/test_data_and_eval.py::test_training_records_versions PASSED       [ 68%]
+tests/test_data_and_eval.py::test_baseline_passes_gate PASSED            [ 70%]
+tests/test_data_and_eval.py::test_candidate_is_blocked_by_gate PASSED    [ 73%]
+tests/test_data_and_eval.py::test_gate_logic_thresholds PASSED           [ 75%]
+tests/test_monitoring.py::test_rolling_metrics_error_rate_and_p95 PASSED [ 78%]
+tests/test_monitoring.py::test_psi_is_small_for_same_distribution_and_large_for_shift PASSED [ 80%]
+tests/test_monitoring.py::test_psi_smoothing_handles_empty_bins PASSED   [ 82%]
+tests/test_monitoring.py::test_detect_drift_flags_shifted_feature_only PASSED [ 85%]
+tests/test_monitoring.py::test_detect_drift_needs_minimum_samples PASSED [ 87%]
+tests/test_monitoring.py::test_simulation_triggers_expected_alerts PASSED [ 90%]
+tests/test_release.py::test_failed_gate_rolls_back_to_known_good PASSED  [ 92%]
+tests/test_release.py::test_promoting_good_model_succeeds PASSED         [ 95%]
+tests/test_release.py::test_manual_rollback_and_recovery_check PASSED    [ 97%]
+tests/test_release.py::test_recovery_check_passes_for_production PASSED  [100%]
+
+- generated xml file: D:\PSEB AI Bootcamp\Build and Operate an Observable AI Service\reports\ci\junit.xml -
+============================= 41 passed in 16.14s =============================
+
+====================================================================================================
+$ -m pipeline.train --version 1.0.0
+# step: Train baseline v1.0.0 (MLflow run) | exit=0 | PASS | 11.3s
+====================================================================================================
+trained v1.0.0 (tfidf_logreg): val_accuracy=1.0 golden_accuracy=0.9667 golden_macro_f1=0.9664 offline_gate=PASS size=103.9KB run_id=176ca071e9cb4f389091df7dbae5ef95
+
+[stderr]
+2026/12/25 00:37:20 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+2026/12/25 00:37:20 INFO mlflow.store.db.utils: Updating database tables
+2026/12/25 00:37:23 INFO mlflow.tracking.fluent: Experiment with name 'support-intent-classifier' does not exist. Creating a new experiment.
+
+====================================================================================================
+$ -m pipeline.train --version 1.1.0
+# step: Train candidate v1.1.0 (MLflow run) | exit=0 | PASS | 7.9s
+====================================================================================================
+trained v1.1.0 (tfidf_nb): val_accuracy=0.8643 golden_accuracy=0.8333 golden_macro_f1=0.8319 offline_gate=BLOCK size=10.8KB run_id=4e013217190143bbba8d7a500555d024
+
+====================================================================================================
+$ -m pipeline.compare_runs
+# step: Compare MLflow runs | exit=0 | PASS | 5.6s
+====================================================================================================
+                                v1.0.0 (baseline) v1.1.0 (candidate)
+run_id                               176ca071e9cb       4e0132171901
+run_name                          v1.0.0-baseline   v1.1.0-candidate
+tag: model_version                          1.0.0              1.1.0
+tag: role                                baseline          candidate
+tag: offline_gate                            PASS              BLOCK
+tag: git_sha                         4fb6acff6b4e       4fb6acff6b4e
+tag: data_version                  synthetic-v1.0     synthetic-v1.0
+tag: data_sha256                     34f71ed7c309       34f71ed7c309
+tag: golden_sha256                   d0d44db4492c       d0d44db4492c
+param: model_type                    tfidf_logreg           tfidf_nb
+param: training_fraction                      1.0                0.3
+param: n_train                                560                168
+param: vectorizer.ngram_range              [1, 2]             [1, 1]
+param: vectorizer.max_features               5000                 80
+param: vectorizer.min_df                        1                  2
+param: classifier.C                          10.0                  -
+param: classifier.alpha                         -                1.0
+param: seed                                    42                 42
+metric: val_accuracy                          1.0             0.8643
+metric: val_macro_f1                          1.0             0.8624
+metric: golden_accuracy                    0.9667             0.8333
+metric: golden_macro_f1                    0.9664             0.8319
+metric: golden_min_class_recall            0.8333             0.6667
+metric: golden_mean_confidence             0.8693             0.4883
+metric: golden_p95_latency_ms               1.502               1.54
+metric: model_size_kb                       103.9               10.8
+metric: train_time_s                       0.0357             0.0067
+metric: gate_passed                           1.0                0.0
+
+report: D:\PSEB AI Bootcamp\Build and Operate an Observable AI Service\reports\mlflow\run_comparison.md
+
+====================================================================================================
+$ -m pipeline.evaluate --version 1.0.0 --gate
+# step: Release gate: production v1.0.0 (must PASS) | exit=0 | PASS | 2.2s
+====================================================================================================
+model v1.0.0: accuracy=0.9667 macro_f1=0.9664 min_class_recall=0.8333 p95_latency_ms=0.998
+  [PASS] accuracy: 0.9667 >= 0.85
+  [PASS] macro_f1: 0.9664 >= 0.85
+  [PASS] min_class_recall: 0.8333 >= 0.6
+  [PASS] p95_latency_ms: 0.998 <= 50.0
+RELEASE GATE: PASS  (report: reports\evaluation\eval_v1.0.0.md)
+
+====================================================================================================
+$ -m pipeline.evaluate --version 1.1.0 --gate
+# step: Release gate: candidate v1.1.0 (expected BLOCK) | exit=1 | PASS (failed as expected) | 2.5s
+====================================================================================================
+model v1.1.0: accuracy=0.8333 macro_f1=0.8319 min_class_recall=0.6667 p95_latency_ms=1.465
+  [FAIL] accuracy: 0.8333 >= 0.85
+  [FAIL] macro_f1: 0.8319 >= 0.85
+  [PASS] min_class_recall: 0.6667 >= 0.6
+  [PASS] p95_latency_ms: 1.465 <= 50.0
+  [FAIL] accuracy_drop_vs_production(1.0.0): 0.1334 <= 0.02
+RELEASE GATE: BLOCK  (report: reports\evaluation\eval_v1.1.0.md)
+
+====================================================================================================
+$ -m pipeline.release promote 1.1.0
+# step: Promote candidate v1.1.0 -> gate fails -> auto rollback | exit=1 | PASS (failed as expected) | 3.2s
+====================================================================================================
+DEPLOY: staged v1.1.0 (previous production: 1.0.0, last known-good: 1.0.0)
+  Post-deploy smoke checks:
+    [PASS] health endpoint returns 200 - status=200 body={'status': 'ok', 'model_loaded': True, 'model_version': '1.1.0', 'app_version': '1.0.1'}
+    [PASS] serving expected model version - expected=1.1.0 served=1.1.0
+    [PASS] version endpoint reports metadata - model_type=tfidf_nb git_sha=4fb6acff6b
+    [FAIL] smoke predictions (1 golden case per intent) - 4/5 correct
+    [PASS] invalid request rejected with 422 - status=422
+    [PASS] no server errors during checks - error_rate_5xx=0.0
+  Release gate for v1.1.0:
+    [FAIL] accuracy - 0.8333 >= 0.85
+    [FAIL] macro_f1 - 0.8319 >= 0.85
+    [PASS] min_class_recall - 0.6667 >= 0.6
+    [PASS] p95_latency_ms - 1.308 <= 50.0
+    [FAIL] accuracy_drop_vs_production(1.0.0) - 0.1334 <= 0.02
+RELEASE GATE: BLOCK -> v1.1.0 rejected (failed: accuracy, macro_f1, accuracy_drop_vs_production(1.0.0), smoke predictions (1 golden case per intent))
+ROLLBACK: production 1.1.0 -> 1.0.0 (reason: release gate blocked v1.1.0)
+  Recovery checks:
+    [PASS] health endpoint returns 200 - status=200 body={'status': 'ok', 'model_loaded': True, 'model_version': '1.0.0', 'app_version': '1.0.1'}
+    [PASS] serving expected model version - expected=1.0.0 served=1.0.0
+    [PASS] version endpoint reports metadata - model_type=tfidf_logreg git_sha=4fb6acff6b
+    [PASS] smoke predictions (1 golden case per intent) - 5/5 correct
+    [PASS] invalid request rejected with 422 - status=422
+    [PASS] no server errors during checks - error_rate_5xx=0.0
+    [PASS] release gate re-run on v1.0.0 - accuracy=0.9667 macro_f1=0.9664 decision=PASS
+RECOVERY: SUCCESS - serving v1.0.0
+report: D:\PSEB AI Bootcamp\Build and Operate an Observable AI Service\reports\release\release_v1.1.0.md
+
+[stderr]
+2026-12-25 00:37:45,432 INFO intent-service loaded model 1.1.0
+2026-12-25 00:37:45,866 INFO intent-service loaded model 1.0.0
+
+====================================================================================================
+$ -m pipeline.release recovery-check
+# step: Recovery checks on production | exit=0 | PASS | 4.1s
+====================================================================================================
+  Recovery checks on v1.0.0:
+    [PASS] health endpoint returns 200 - status=200 body={'status': 'ok', 'model_loaded': True, 'model_version': '1.0.0', 'app_version': '1.0.1'}
+    [PASS] serving expected model version - expected=1.0.0 served=1.0.0
+    [PASS] version endpoint reports metadata - model_type=tfidf_logreg git_sha=4fb6acff6b
+    [PASS] smoke predictions (1 golden case per intent) - 5/5 correct
+    [PASS] invalid request rejected with 422 - status=422
+    [PASS] no server errors during checks - error_rate_5xx=0.0
+    [PASS] release gate re-run on v1.0.0 - accuracy=0.9667 macro_f1=0.9664 decision=PASS
+RECOVERY: SUCCESS
+
+[stderr]
+2026-12-25 00:37:49,866 INFO intent-service loaded model 1.0.0
+
+====================================================================================================
+$ -m pipeline.release status
+# step: Registry status | exit=0 | PASS | 3.2s
+====================================================================================================
+production=1.0.0 last_known_good=1.0.0 status=active
+trained versions: ['1.0.0', '1.1.0']
+  2026-12-24T19:22:35+00:00 deploy_started  v1.0.0  {'previous': None}
+  2026-12-24T19:22:36+00:00 promoted        v1.0.0  {'accuracy': 0.9667, 'macro_f1': 0.9664}
+  2026-12-24T19:23:04+00:00 deploy_started  v1.1.0  {'previous': '1.0.0'}
+  2026-12-24T19:23:05+00:00 gate_failed     v1.1.0  {'failed_checks': ['accuracy', 'macro_f1', 'accuracy_drop_vs_production(1.0.0)', 'smoke predictions (1 golden case per intent)']}
+  2026-12-24T19:23:05+00:00 rollback        v1.0.0  {'from_version': '1.1.0', 'reason': 'release gate blocked v1.1.0'}
+  2026-12-24T19:23:05+00:00 recovery_check  v1.0.0  {'passed': True}
+  2026-12-24T19:37:45+00:00 deploy_started  v1.1.0  {'previous': '1.0.0'}
+  2026-12-24T19:37:45+00:00 gate_failed     v1.1.0  {'failed_checks': ['accuracy', 'macro_f1', 'accuracy_drop_vs_production(1.0.0)', 'smoke predictions (1 golden case per intent)']}
+  2026-12-24T19:37:45+00:00 rollback        v1.0.0  {'from_version': '1.1.0', 'reason': 'release gate blocked v1.1.0'}
+  2026-12-24T19:37:46+00:00 recovery_check  v1.0.0  {'passed': True}
+
+====================================================================================================
+$ -m monitoring.simulate
+# step: Simulate 150 requests (normal / incident / drift) | exit=0 | PASS | 13.2s
+====================================================================================================
+phase normal    sent  60 requests  status counts: {'200': 54, '422': 6}
+phase incident  sent  30 requests  status counts: {'200': 23, '500': 7}
+phase drift     sent  60 requests  status counts: {'200': 58, '422': 2}
+simulated 150 requests -> simulation.jsonl
+
+[stderr]
+2026-12-25 00:37:56,837 INFO intent-service loaded model 1.0.0
+
+====================================================================================================
+$ -m monitoring.analyze
+# step: Analyze logs: error rate, P95, alerts, drift | exit=0 | PASS | 3.3s
+====================================================================================================
+requests=150 error_rate_5xx=4.7% invalid_rate_4xx=5.3% p95_latency_ms=331.41
+  phase normal    n= 60 5xx=0.0% p95=3.15ms low_conf=0%
+  phase incident  n= 30 5xx=23.3% p95=386.78ms low_conf=0%
+  phase drift     n= 60 5xx=0.0% p95=5.66ms low_conf=17%
+ALERT [CRITICAL] window W3 (req 61-90): high_error_rate - 5xx error rate 23.3% > 5%
+ALERT [WARNING] window W3 (req 61-90): high_p95_latency - P95 latency 386.78 ms > 200.0 ms
+ALERT [WARNING] window W4 (req 91-120): input_drift - Input drift detected: oov_rate PSI=0.8288, confidence PSI=1.0284
+ALERT [WARNING] window W5 (req 121-150): input_drift - Input drift detected: n_tokens PSI=0.7603, oov_rate PSI=4.3408, confidence PSI=3.6526
+report: D:\PSEB AI Bootcamp\Build and Operate an Observable AI Service\reports\monitoring\monitoring_report.md  alerts: 4 -> alerts.jsonl

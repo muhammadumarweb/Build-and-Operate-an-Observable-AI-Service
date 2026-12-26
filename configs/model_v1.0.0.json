@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "role": "baseline",
+  "description": "Baseline: word uni+bi-gram TF-IDF + logistic regression trained on the full synthetic dataset.",
+  "model_type": "tfidf_logreg",
+  "seed": 42,
+  "training_fraction": 1.0,
+  "validation_fraction": 0.2,
+  "vectorizer": {"ngram_range": [1, 2], "min_df": 1, "max_features": 5000, "sublinear_tf": true},
+  "classifier": {"C": 10.0, "max_iter": 2000}
+}

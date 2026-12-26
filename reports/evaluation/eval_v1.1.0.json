@@ -1,0 +1,387 @@
+{
+  "metrics": {
+    "model_version": "1.1.0",
+    "golden_sha256": "d0d44db4492c7da7c0781cd8beb9a6c922932c377c26b2e54e255a6f29ed3f8d",
+    "n_cases": 30,
+    "accuracy": 0.8333,
+    "macro_f1": 0.8319,
+    "min_class_recall": 0.6667,
+    "per_class_recall": {
+      "account": 0.6667,
+      "billing": 0.6667,
+      "cancellation": 1.0,
+      "shipping": 0.8333,
+      "technical": 1.0
+    },
+    "accuracy_by_tag": {
+      "ambiguous": 0.0,
+      "clean": 0.875,
+      "paraphrase": 0.8571,
+      "short": 0.75,
+      "typo": 1.0
+    },
+    "mean_confidence": 0.4883,
+    "p50_latency_ms": 0.78,
+    "p95_latency_ms": 1.308,
+    "confusion_matrix": {
+      "labels": [
+        "account",
+        "billing",
+        "cancellation",
+        "shipping",
+        "technical"
+      ],
+      "matrix": [
+        [
+          4,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          4,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          6,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          6
+        ]
+      ]
+    },
+    "cases": [
+      {
+        "id": "G01",
+        "text": "I can't remember my password, how do I get back into my account?",
+        "expected_label": "account",
+        "tag": "paraphrase",
+        "predicted": "account",
+        "confidence": 0.4859,
+        "correct": true
+      },
+      {
+        "id": "G02",
+        "text": "Locked out of my account after entering the wrong password several times",
+        "expected_label": "account",
+        "tag": "paraphrase",
+        "predicted": "billing",
+        "confidence": 0.3598,
+        "correct": false
+      },
+      {
+        "id": "G03",
+        "text": "The 2FA code never arrives on my phone",
+        "expected_label": "account",
+        "tag": "ambiguous",
+        "predicted": "technical",
+        "confidence": 0.4586,
+        "correct": false
+      },
+      {
+        "id": "G04",
+        "text": "How do I change the email linked to my profile?",
+        "expected_label": "account",
+        "tag": "clean",
+        "predicted": "account",
+        "confidence": 0.3122,
+        "correct": true
+      },
+      {
+        "id": "G05",
+        "text": "Someone hacked my account and changed my login details",
+        "expected_label": "account",
+        "tag": "paraphrase",
+        "predicted": "account",
+        "confidence": 0.5272,
+        "correct": true
+      },
+      {
+        "id": "G06",
+        "text": "my pasword reset link is not wrking",
+        "expected_label": "account",
+        "tag": "typo",
+        "predicted": "account",
+        "confidence": 0.5485,
+        "correct": true
+      },
+      {
+        "id": "G07",
+        "text": "You charged my card two times this month for the same plan",
+        "expected_label": "billing",
+        "tag": "paraphrase",
+        "predicted": "cancellation",
+        "confidence": 0.4329,
+        "correct": false
+      },
+      {
+        "id": "G08",
+        "text": "There is a charge on my bank statement that I don't recognise",
+        "expected_label": "billing",
+        "tag": "clean",
+        "predicted": "billing",
+        "confidence": 0.7218,
+        "correct": true
+      },
+      {
+        "id": "G09",
+        "text": "Please email me the invoice for my annual plan",
+        "expected_label": "billing",
+        "tag": "clean",
+        "predicted": "cancellation",
+        "confidence": 0.3763,
+        "correct": false
+      },
+      {
+        "id": "G10",
+        "text": "How can I switch my payment method to PayPal?",
+        "expected_label": "billing",
+        "tag": "paraphrase",
+        "predicted": "billing",
+        "confidence": 0.5056,
+        "correct": true
+      },
+      {
+        "id": "G11",
+        "text": "I need a refund, money was deducted twice",
+        "expected_label": "billing",
+        "tag": "paraphrase",
+        "predicted": "billing",
+        "confidence": 0.3209,
+        "correct": true
+      },
+      {
+        "id": "G12",
+        "text": "Why did my monthly bill go up?",
+        "expected_label": "billing",
+        "tag": "short",
+        "predicted": "billing",
+        "confidence": 0.2644,
+        "correct": true
+      },
+      {
+        "id": "G13",
+        "text": "The app crashes every time I try to open settings",
+        "expected_label": "technical",
+        "tag": "clean",
+        "predicted": "technical",
+        "confidence": 0.4526,
+        "correct": true
+      },
+      {
+        "id": "G14",
+        "text": "Getting a 404 error when I open the reports page",
+        "expected_label": "technical",
+        "tag": "paraphrase",
+        "predicted": "technical",
+        "confidence": 0.6828,
+        "correct": true
+      },
+      {
+        "id": "G15",
+        "text": "Everything freezes on my Android phone after the update",
+        "expected_label": "technical",
+        "tag": "paraphrase",
+        "predicted": "technical",
+        "confidence": 0.6416,
+        "correct": true
+      },
+      {
+        "id": "G16",
+        "text": "push notifcations stopped working on my tablet",
+        "expected_label": "technical",
+        "tag": "typo",
+        "predicted": "technical",
+        "confidence": 0.3351,
+        "correct": true
+      },
+      {
+        "id": "G17",
+        "text": "Search is not loading and the page never finishes",
+        "expected_label": "technical",
+        "tag": "paraphrase",
+        "predicted": "technical",
+        "confidence": 0.5698,
+        "correct": true
+      },
+      {
+        "id": "G18",
+        "text": "I cannot upload a file, the button does nothing",
+        "expected_label": "technical",
+        "tag": "clean",
+        "predicted": "technical",
+        "confidence": 0.3952,
+        "correct": true
+      },
+      {
+        "id": "G19",
+        "text": "My order hasn't arrived and it's been ten days",
+        "expected_label": "shipping",
+        "tag": "paraphrase",
+        "predicted": "shipping",
+        "confidence": 0.4808,
+        "correct": true
+      },
+      {
+        "id": "G20",
+        "text": "Tracking says delivered but there is no package at my door",
+        "expected_label": "shipping",
+        "tag": "paraphrase",
+        "predicted": "shipping",
+        "confidence": 0.4898,
+        "correct": true
+      },
+      {
+        "id": "G21",
+        "text": "Can you send my parcel to a different address?",
+        "expected_label": "shipping",
+        "tag": "paraphrase",
+        "predicted": "shipping",
+        "confidence": 0.3891,
+        "correct": true
+      },
+      {
+        "id": "G22",
+        "text": "When will order 77123 be delivered?",
+        "expected_label": "shipping",
+        "tag": "short",
+        "predicted": "shipping",
+        "confidence": 0.6909,
+        "correct": true
+      },
+      {
+        "id": "G23",
+        "text": "Do you ship to Islamabad?",
+        "expected_label": "shipping",
+        "tag": "short",
+        "predicted": "cancellation",
+        "confidence": 0.355,
+        "correct": false
+      },
+      {
+        "id": "G24",
+        "text": "the courier lost my shipmnet",
+        "expected_label": "shipping",
+        "tag": "typo",
+        "predicted": "shipping",
+        "confidence": 0.2187,
+        "correct": true
+      },
+      {
+        "id": "G25",
+        "text": "Please cancel my subscription right away",
+        "expected_label": "cancellation",
+        "tag": "clean",
+        "predicted": "cancellation",
+        "confidence": 0.7015,
+        "correct": true
+      },
+      {
+        "id": "G26",
+        "text": "I want to stop the auto renewal on my plan",
+        "expected_label": "cancellation",
+        "tag": "clean",
+        "predicted": "cancellation",
+        "confidence": 0.6379,
+        "correct": true
+      },
+      {
+        "id": "G27",
+        "text": "How do I terminate my membership?",
+        "expected_label": "cancellation",
+        "tag": "short",
+        "predicted": "cancellation",
+        "confidence": 0.5262,
+        "correct": true
+      },
+      {
+        "id": "G28",
+        "text": "I'd like to unsubscribe from the premium plan",
+        "expected_label": "cancellation",
+        "tag": "paraphrase",
+        "predicted": "cancellation",
+        "confidence": 0.571,
+        "correct": true
+      },
+      {
+        "id": "G29",
+        "text": "End my contract at the end of this month",
+        "expected_label": "cancellation",
+        "tag": "paraphrase",
+        "predicted": "cancellation",
+        "confidence": 0.5484,
+        "correct": true
+      },
+      {
+        "id": "G30",
+        "text": "I no longer need this service, cancel it please",
+        "expected_label": "cancellation",
+        "tag": "clean",
+        "predicted": "cancellation",
+        "confidence": 0.6485,
+        "correct": true
+      }
+    ]
+  },
+  "gate": {
+    "model_version": "1.1.0",
+    "decision": "BLOCK",
+    "passed": false,
+    "checks": [
+      {
+        "check": "accuracy",
+        "value": 0.8333,
+        "op": ">=",
+        "threshold": 0.85,
+        "passed": false
+      },
+      {
+        "check": "macro_f1",
+        "value": 0.8319,
+        "op": ">=",
+        "threshold": 0.85,
+        "passed": false
+      },
+      {
+        "check": "min_class_recall",
+        "value": 0.6667,
+        "op": ">=",
+        "threshold": 0.6,
+        "passed": true
+      },
+      {
+        "check": "p95_latency_ms",
+        "value": 1.308,
+        "op": "<=",
+        "threshold": 50.0,
+        "passed": true
+      },
+      {
+        "check": "accuracy_drop_vs_production(1.0.0)",
+        "value": 0.1334,
+        "op": "<=",
+        "threshold": 0.02,
+        "passed": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "production": "1.0.0",
+  "last_known_good": "1.0.0",
+  "history": [
+    {
+      "ts": "2026-12-24T19:22:35+00:00",
+      "event": "deploy_started",
+      "version": "1.0.0",
+      "previous": null
+    },
+    {
+      "ts": "2026-12-24T19:22:36+00:00",
+      "event": "promoted",
+      "version": "1.0.0",
+      "accuracy": 0.9667,
+      "macro_f1": 0.9664
+    },
+    {
+      "ts": "2026-12-24T19:23:04+00:00",
+      "event": "deploy_started",
+      "version": "1.1.0",
+      "previous": "1.0.0"
+    },
+    {
+      "ts": "2026-12-24T19:23:05+00:00",
+      "event": "gate_failed",
+      "version": "1.1.0",
+      "failed_checks": [
+        "accuracy",
+        "macro_f1",
+        "accuracy_drop_vs_production(1.0.0)",
+        "smoke predictions (1 golden case per intent)"
+      ]
+    },
+    {
+      "ts": "2026-12-24T19:23:05+00:00",
+      "event": "rollback",
+      "version": "1.0.0",
+      "from_version": "1.1.0",
+      "reason": "release gate blocked v1.1.0"
+    },
+    {
+      "ts": "2026-12-24T19:23:05+00:00",
+      "event": "recovery_check",
+      "version": "1.0.0",
+      "passed": true
+    },
+    {
+      "ts": "2026-12-24T19:37:45+00:00",
+      "event": "deploy_started",
+      "version": "1.1.0",
+      "previous": "1.0.0"
+    },
+    {
+      "ts": "2026-12-24T19:37:45+00:00",
+      "event": "gate_failed",
+      "version": "1.1.0",
+      "failed_checks": [
+        "accuracy",
+        "macro_f1",
+        "accuracy_drop_vs_production(1.0.0)",
+        "smoke predictions (1 golden case per intent)"
+      ]
+    },
+    {
+      "ts": "2026-12-24T19:37:45+00:00",
+      "event": "rollback",
+      "version": "1.0.0",
+      "from_version": "1.1.0",
+      "reason": "release gate blocked v1.1.0"
+    },
+    {
+      "ts": "2026-12-24T19:37:46+00:00",
+      "event": "recovery_check",
+      "version": "1.0.0",
+      "passed": true
+    }
+  ],
+  "status": "active"
+}

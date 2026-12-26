@@ -1,0 +1,11 @@
+{
+  "version": "1.1.0",
+  "role": "candidate",
+  "description": "Candidate 'lite' model: unigram TF-IDF capped at 80 features + Multinomial Naive Bayes, trained on 30% of the data to cut size and training time.",
+  "model_type": "tfidf_nb",
+  "seed": 42,
+  "training_fraction": 0.3,
+  "validation_fraction": 0.2,
+  "vectorizer": {"ngram_range": [1, 1], "min_df": 2, "max_features": 80, "sublinear_tf": true},
+  "classifier": {"alpha": 1.0}
+}

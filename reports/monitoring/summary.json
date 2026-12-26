@@ -1,0 +1,393 @@
+{
+  "log": "D:\\PSEB AI Bootcamp\\Build and Operate an Observable AI Service\\logs\\simulation.jsonl",
+  "overall": {
+    "requests": 150,
+    "status_counts": {
+      "200": 135,
+      "422": 8,
+      "500": 7
+    },
+    "success_rate": 0.9,
+    "error_rate_5xx": 0.0467,
+    "invalid_rate_4xx": 0.0533,
+    "p50_latency_ms": 2.49,
+    "p95_latency_ms": 331.41,
+    "p99_latency_ms": 385.91,
+    "low_confidence_rate": 0.0741,
+    "mean_confidence": 0.8041,
+    "model_versions": {
+      "1.0.0": 150
+    },
+    "label_distribution": {
+      "technical": 18,
+      "shipping": 25,
+      "cancellation": 25,
+      "billing": 45,
+      "account": 22
+    }
+  },
+  "by_phase": {
+    "normal": {
+      "requests": 60,
+      "status_counts": {
+        "200": 54,
+        "422": 6
+      },
+      "success_rate": 0.9,
+      "error_rate_5xx": 0.0,
+      "invalid_rate_4xx": 0.1,
+      "p50_latency_ms": 2.36,
+      "p95_latency_ms": 3.15,
+      "p99_latency_ms": 7.69,
+      "low_confidence_rate": 0.0,
+      "mean_confidence": 0.9144,
+      "model_versions": {
+        "1.0.0": 60
+      },
+      "label_distribution": {
+        "technical": 9,
+        "shipping": 10,
+        "cancellation": 12,
+        "billing": 16,
+        "account": 7
+      }
+    },
+    "incident": {
+      "requests": 30,
+      "status_counts": {
+        "200": 23,
+        "500": 7
+      },
+      "success_rate": 0.7667,
+      "error_rate_5xx": 0.2333,
+      "invalid_rate_4xx": 0.0,
+      "p50_latency_ms": 290.85,
+      "p95_latency_ms": 386.78,
+      "p99_latency_ms": 397.43,
+      "low_confidence_rate": 0.0,
+      "mean_confidence": 0.9158,
+      "model_versions": {
+        "1.0.0": 30
+      },
+      "label_distribution": {
+        "cancellation": 8,
+        "account": 3,
+        "technical": 4,
+        "billing": 4,
+        "shipping": 4
+      }
+    },
+    "drift": {
+      "requests": 60,
+      "status_counts": {
+        "200": 58,
+        "422": 2
+      },
+      "success_rate": 0.9667,
+      "error_rate_5xx": 0.0,
+      "invalid_rate_4xx": 0.0333,
+      "p50_latency_ms": 2.33,
+      "p95_latency_ms": 5.66,
+      "p99_latency_ms": 16.96,
+      "low_confidence_rate": 0.1724,
+      "mean_confidence": 0.657,
+      "model_versions": {
+        "1.0.0": 60
+      },
+      "label_distribution": {
+        "billing": 25,
+        "technical": 5,
+        "account": 12,
+        "cancellation": 5,
+        "shipping": 11
+      }
+    }
+  },
+  "windows": [
+    {
+      "window": 1,
+      "requests": "1-30",
+      "drift_requests": "1-30",
+      "phases": [
+        "normal"
+      ],
+      "from_ts": "2026-12-24T19:37:56.842+00:00",
+      "to_ts": "2026-12-24T19:37:57.006+00:00",
+      "error_rate_5xx": 0.0,
+      "invalid_rate_4xx": 0.1,
+      "p95_latency_ms": 3.16,
+      "low_confidence_rate": 0.0,
+      "drift_detected": false,
+      "drifted_features": [],
+      "drift": {
+        "n_tokens": {
+          "n": 27,
+          "reference_mean": 10.4571,
+          "current_mean": 9.4815,
+          "psi": 0.7255,
+          "ks_statistic": 0.2971,
+          "ks_pvalue": 0.0285,
+          "drift": false
+        },
+        "oov_rate": {
+          "n": 27,
+          "reference_mean": 0.0791,
+          "current_mean": 0.098,
+          "psi": 0.0454,
+          "ks_statistic": 0.1971,
+          "ks_pvalue": 0.298,
+          "drift": false
+        },
+        "confidence": {
+          "n": 27,
+          "reference_mean": 0.9427,
+          "current_mean": 0.9193,
+          "psi": 0.2154,
+          "ks_statistic": 0.2177,
+          "ks_pvalue": 0.198,
+          "drift": false
+        }
+      }
+    },
+    {
+      "window": 2,
+      "requests": "31-60",
+      "drift_requests": "1-60",
+      "phases": [
+        "normal"
+      ],
+      "from_ts": "2026-12-24T19:37:57.011+00:00",
+      "to_ts": "2026-12-24T19:37:57.170+00:00",
+      "error_rate_5xx": 0.0,
+      "invalid_rate_4xx": 0.1,
+      "p95_latency_ms": 2.81,
+      "low_confidence_rate": 0.0,
+      "drift_detected": false,
+      "drifted_features": [],
+      "drift": {
+        "n_tokens": {
+          "n": 54,
+          "reference_mean": 10.4571,
+          "current_mean": 10.0556,
+          "psi": 0.499,
+          "ks_statistic": 0.1799,
+          "ks_pvalue": 0.139,
+          "drift": false
+        },
+        "oov_rate": {
+          "n": 54,
+          "reference_mean": 0.0791,
+          "current_mean": 0.0986,
+          "psi": 0.0558,
+          "ks_statistic": 0.1971,
+          "ks_pvalue": 0.0824,
+          "drift": false
+        },
+        "confidence": {
+          "n": 54,
+          "reference_mean": 0.9427,
+          "current_mean": 0.9144,
+          "psi": 0.1786,
+          "ks_statistic": 0.2106,
+          "ks_pvalue": 0.0529,
+          "drift": false
+        }
+      }
+    },
+    {
+      "window": 3,
+      "requests": "61-90",
+      "drift_requests": "31-90",
+      "phases": [
+        "incident"
+      ],
+      "from_ts": "2026-12-24T19:37:57.441+00:00",
+      "to_ts": "2026-12-24T19:38:05.997+00:00",
+      "error_rate_5xx": 0.2333,
+      "invalid_rate_4xx": 0.0,
+      "p95_latency_ms": 386.78,
+      "low_confidence_rate": 0.0,
+      "drift_detected": false,
+      "drifted_features": [],
+      "drift": {
+        "n_tokens": {
+          "n": 50,
+          "reference_mean": 10.4571,
+          "current_mean": 10.3,
+          "psi": 0.1692,
+          "ks_statistic": 0.09,
+          "ks_pvalue": 0.898,
+          "drift": false
+        },
+        "oov_rate": {
+          "n": 50,
+          "reference_mean": 0.0791,
+          "current_mean": 0.0911,
+          "psi": 0.0391,
+          "ks_statistic": 0.1186,
+          "ks_pvalue": 0.632,
+          "drift": false
+        },
+        "confidence": {
+          "n": 50,
+          "reference_mean": 0.9427,
+          "current_mean": 0.9124,
+          "psi": 0.2171,
+          "ks_statistic": 0.2186,
+          "ks_pvalue": 0.0502,
+          "drift": false
+        }
+      }
+    },
+    {
+      "window": 4,
+      "requests": "91-120",
+      "drift_requests": "61-120",
+      "phases": [
+        "drift"
+      ],
+      "from_ts": "2026-12-24T19:38:06.003+00:00",
+      "to_ts": "2026-12-24T19:38:06.147+00:00",
+      "error_rate_5xx": 0.0,
+      "invalid_rate_4xx": 0.0333,
+      "p95_latency_ms": 2.59,
+      "low_confidence_rate": 0.1724,
+      "drift_detected": true,
+      "drifted_features": [
+        "oov_rate",
+        "confidence"
+      ],
+      "drift": {
+        "n_tokens": {
+          "n": 52,
+          "reference_mean": 10.4571,
+          "current_mean": 12.3654,
+          "psi": 0.3513,
+          "ks_statistic": 0.2269,
+          "ks_pvalue": 0.0333,
+          "drift": false
+        },
+        "oov_rate": {
+          "n": 52,
+          "reference_mean": 0.0791,
+          "current_mean": 0.3979,
+          "psi": 0.8288,
+          "ks_statistic": 0.5769,
+          "ks_pvalue": 2.85e-12,
+          "drift": true
+        },
+        "confidence": {
+          "n": 52,
+          "reference_mean": 0.9427,
+          "current_mean": 0.7647,
+          "psi": 1.0284,
+          "ks_statistic": 0.6137,
+          "ks_pvalue": 5.5e-14,
+          "drift": true
+        }
+      }
+    },
+    {
+      "window": 5,
+      "requests": "121-150",
+      "drift_requests": "91-150",
+      "phases": [
+        "drift"
+      ],
+      "from_ts": "2026-12-24T19:38:06.147+00:00",
+      "to_ts": "2026-12-24T19:38:06.467+00:00",
+      "error_rate_5xx": 0.0,
+      "invalid_rate_4xx": 0.0333,
+      "p95_latency_ms": 12.16,
+      "low_confidence_rate": 0.1724,
+      "drift_detected": true,
+      "drifted_features": [
+        "n_tokens",
+        "oov_rate",
+        "confidence"
+      ],
+      "drift": {
+        "n_tokens": {
+          "n": 58,
+          "reference_mean": 10.4571,
+          "current_mean": 14.4655,
+          "psi": 0.7603,
+          "ks_statistic": 0.3138,
+          "ks_pvalue": 0.000434,
+          "drift": true
+        },
+        "oov_rate": {
+          "n": 58,
+          "reference_mean": 0.0791,
+          "current_mean": 0.6832,
+          "psi": 4.3408,
+          "ks_statistic": 1.0,
+          "ks_pvalue": 3.19e-51,
+          "drift": true
+        },
+        "confidence": {
+          "n": 58,
+          "reference_mean": 0.9427,
+          "current_mean": 0.657,
+          "psi": 3.6526,
+          "ks_statistic": 0.9143,
+          "ks_pvalue": 6.5e-38,
+          "drift": true
+        }
+      }
+    }
+  ],
+  "alerts": [
+    {
+      "ts": "2026-12-24T19:38:05.997+00:00",
+      "window": 3,
+      "requests": "61-90",
+      "rule": "high_error_rate",
+      "value": 0.2333,
+      "threshold": 0.05,
+      "severity": "critical",
+      "model_version": "1.0.0",
+      "message": "5xx error rate 23.3% > 5%"
+    },
+    {
+      "ts": "2026-12-24T19:38:05.997+00:00",
+      "window": 3,
+      "requests": "61-90",
+      "rule": "high_p95_latency",
+      "value": 386.78,
+      "threshold": 200.0,
+      "severity": "warning",
+      "model_version": "1.0.0",
+      "message": "P95 latency 386.78 ms > 200.0 ms"
+    },
+    {
+      "ts": "2026-12-24T19:38:06.147+00:00",
+      "window": 4,
+      "requests": "91-120",
+      "rule": "input_drift",
+      "value": [
+        "oov_rate",
+        "confidence"
+      ],
+      "threshold": 0.25,
+      "severity": "warning",
+      "model_version": "1.0.0",
+      "message": "Input drift detected: oov_rate PSI=0.8288, confidence PSI=1.0284"
+    },
+    {
+      "ts": "2026-12-24T19:38:06.467+00:00",
+      "window": 5,
+      "requests": "121-150",
+      "rule": "input_drift",
+      "value": [
+        "n_tokens",
+        "oov_rate",
+        "confidence"
+      ],
+      "threshold": 0.25,
+      "severity": "warning",
+      "model_version": "1.0.0",
+      "message": "Input drift detected: n_tokens PSI=0.7603, oov_rate PSI=4.3408, confidence PSI=3.6526"
+    }
+  ]
+}

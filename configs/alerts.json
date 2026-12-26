@@ -1,0 +1,16 @@
+{
+  "description": "Alert rules evaluated every window_size requests. Drift uses the last drift.window_size requests (larger window = less noise).",
+  "window_size": 30,
+  "min_window_requests": 10,
+  "max_error_rate_5xx": 0.05,
+  "max_p95_latency_ms": 200.0,
+  "max_low_confidence_rate": 0.30,
+  "drift": {
+    "window_size": 60,
+    "n_bins": 5,
+    "psi_threshold": 0.25,
+    "ks_pvalue_threshold": 0.01,
+    "features": ["n_tokens", "oov_rate", "confidence"],
+    "min_samples": 20
+  }
+}

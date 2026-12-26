@@ -1,0 +1,50 @@
+{
+  "model_version": "1.1.0",
+  "role": "candidate",
+  "description": "Candidate 'lite' model: unigram TF-IDF capped at 80 features + Multinomial Naive Bayes, trained on 30% of the data to cut size and training time.",
+  "model_type": "tfidf_nb",
+  "config": {
+    "version": "1.1.0",
+    "role": "candidate",
+    "description": "Candidate 'lite' model: unigram TF-IDF capped at 80 features + Multinomial Naive Bayes, trained on 30% of the data to cut size and training time.",
+    "model_type": "tfidf_nb",
+    "seed": 42,
+    "training_fraction": 0.3,
+    "validation_fraction": 0.2,
+    "vectorizer": {
+      "ngram_range": [
+        1,
+        1
+      ],
+      "min_df": 2,
+      "max_features": 80,
+      "sublinear_tf": true
+    },
+    "classifier": {
+      "alpha": 1.0
+    }
+  },
+  "app_version": "1.0.1",
+  "trained_at": "2026-12-24T19:37:27+00:00",
+  "git_sha": "4fb6acff6b4ef17e948e6ea2441162f67c8e4e9a",
+  "git_branch": "main",
+  "git_dirty": false,
+  "data_version": "synthetic-v1.0",
+  "data_sha256": "34f71ed7c309e563236088128668f702c98db2a0e15efa6ea62df2553f8b555a",
+  "golden_sha256": "d0d44db4492c7da7c0781cd8beb9a6c922932c377c26b2e54e255a6f29ed3f8d",
+  "n_train": 168,
+  "n_val": 140,
+  "val_accuracy": 0.8643,
+  "val_macro_f1": 0.8624,
+  "model_size_kb": 10.8,
+  "train_time_s": 0.0067,
+  "golden": {
+    "accuracy": 0.8333,
+    "macro_f1": 0.8319,
+    "min_class_recall": 0.6667,
+    "p95_latency_ms": 1.54,
+    "mean_confidence": 0.4883
+  },
+  "offline_gate": "BLOCK",
+  "mlflow_run_id": "4e013217190143bbba8d7a500555d024"
+}

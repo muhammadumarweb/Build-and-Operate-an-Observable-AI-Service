@@ -1,0 +1,8 @@
+{
+  "description": "Release gate thresholds evaluated on the fixed golden dataset (data/golden.jsonl).",
+  "min_accuracy": 0.85,
+  "min_macro_f1": 0.85,
+  "min_class_recall": 0.6,
+  "max_p95_latency_ms": 50.0,
+  "max_accuracy_drop_vs_production": 0.02
+}

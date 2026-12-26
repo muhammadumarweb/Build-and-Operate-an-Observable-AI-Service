@@ -1,0 +1,30 @@
+{"id": "G01", "text": "I can't remember my password, how do I get back into my account?", "expected_label": "account", "tag": "paraphrase"}
+{"id": "G02", "text": "Locked out of my account after entering the wrong password several times", "expected_label": "account", "tag": "paraphrase"}
+{"id": "G03", "text": "The 2FA code never arrives on my phone", "expected_label": "account", "tag": "ambiguous"}
+{"id": "G04", "text": "How do I change the email linked to my profile?", "expected_label": "account", "tag": "clean"}
+{"id": "G05", "text": "Someone hacked my account and changed my login details", "expected_label": "account", "tag": "paraphrase"}
+{"id": "G06", "text": "my pasword reset link is not wrking", "expected_label": "account", "tag": "typo"}
+{"id": "G07", "text": "You charged my card two times this month for the same plan", "expected_label": "billing", "tag": "paraphrase"}
+{"id": "G08", "text": "There is a charge on my bank statement that I don't recognise", "expected_label": "billing", "tag": "clean"}
+{"id": "G09", "text": "Please email me the invoice for my annual plan", "expected_label": "billing", "tag": "clean"}
+{"id": "G10", "text": "How can I switch my payment method to PayPal?", "expected_label": "billing", "tag": "paraphrase"}
+{"id": "G11", "text": "I need a refund, money was deducted twice", "expected_label": "billing", "tag": "paraphrase"}
+{"id": "G12", "text": "Why did my monthly bill go up?", "expected_label": "billing", "tag": "short"}
+{"id": "G13", "text": "The app crashes every time I try to open settings", "expected_label": "technical", "tag": "clean"}
+{"id": "G14", "text": "Getting a 404 error when I open the reports page", "expected_label": "technical", "tag": "paraphrase"}
+{"id": "G15", "text": "Everything freezes on my Android phone after the update", "expected_label": "technical", "tag": "paraphrase"}
+{"id": "G16", "text": "push notifcations stopped working on my tablet", "expected_label": "technical", "tag": "typo"}
+{"id": "G17", "text": "Search is not loading and the page never finishes", "expected_label": "technical", "tag": "paraphrase"}
+{"id": "G18", "text": "I cannot upload a file, the button does nothing", "expected_label": "technical", "tag": "clean"}
+{"id": "G19", "text": "My order hasn't arrived and it's been ten days", "expected_label": "shipping", "tag": "paraphrase"}
+{"id": "G20", "text": "Tracking says delivered but there is no package at my door", "expected_label": "shipping", "tag": "paraphrase"}
+{"id": "G21", "text": "Can you send my parcel to a different address?", "expected_label": "shipping", "tag": "paraphrase"}
+{"id": "G22", "text": "When will order 77123 be delivered?", "expected_label": "shipping", "tag": "short"}
+{"id": "G23", "text": "Do you ship to Islamabad?", "expected_label": "shipping", "tag": "short"}
+{"id": "G24", "text": "the courier lost my shipmnet", "expected_label": "shipping", "tag": "typo"}
+{"id": "G25", "text": "Please cancel my subscription right away", "expected_label": "cancellation", "tag": "clean"}
+{"id": "G26", "text": "I want to stop the auto renewal on my plan", "expected_label": "cancellation", "tag": "clean"}
+{"id": "G27", "text": "How do I terminate my membership?", "expected_label": "cancellation", "tag": "short"}
+{"id": "G28", "text": "I'd like to unsubscribe from the premium plan", "expected_label": "cancellation", "tag": "paraphrase"}
+{"id": "G29", "text": "End my contract at the end of this month", "expected_label": "cancellation", "tag": "paraphrase"}
+{"id": "G30", "text": "I no longer need this service, cancel it please", "expected_label": "cancellation", "tag": "clean"}

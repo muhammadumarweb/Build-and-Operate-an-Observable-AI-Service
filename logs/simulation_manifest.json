@@ -1,0 +1,41 @@
+{
+  "log_path": "simulation.jsonl",
+  "phases": [
+    {
+      "phase": "normal",
+      "chaos": null,
+      "n_requests": 60,
+      "status_counts": {
+        "200": 54,
+        "422": 6
+      },
+      "first_request_id": "sim-normal-000",
+      "last_request_id": "sim-normal-059"
+    },
+    {
+      "phase": "incident",
+      "chaos": {
+        "latency_ms": 250,
+        "error_rate": 0.2
+      },
+      "n_requests": 30,
+      "status_counts": {
+        "200": 23,
+        "500": 7
+      },
+      "first_request_id": "sim-incident-000",
+      "last_request_id": "sim-incident-029"
+    },
+    {
+      "phase": "drift",
+      "chaos": null,
+      "n_requests": 60,
+      "status_counts": {
+        "200": 58,
+        "422": 2
+      },
+      "first_request_id": "sim-drift-000",
+      "last_request_id": "sim-drift-059"
+    }
+  ]
+}

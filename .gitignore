@@ -1,0 +1,22 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Trained model binaries are rebuilt deterministically by `python -m pipeline.train`
+models/*/model.joblib
+
+# MLflow local tracking store (re-created by training; comparison exported to reports/mlflow)
+mlflow.db
+mlruns/
+mlartifacts/
+
+# Runtime logs from ad-hoc local runs (simulation + alert logs ARE committed as evidence)
+logs/requests.jsonl
+logs/release_checks.jsonl
+
+# Local scratch
+.tmp*
+.env
+*.env

@@ -1,0 +1,51 @@
+{
+  "model_version": "1.0.0",
+  "role": "baseline",
+  "description": "Baseline: word uni+bi-gram TF-IDF + logistic regression trained on the full synthetic dataset.",
+  "model_type": "tfidf_logreg",
+  "config": {
+    "version": "1.0.0",
+    "role": "baseline",
+    "description": "Baseline: word uni+bi-gram TF-IDF + logistic regression trained on the full synthetic dataset.",
+    "model_type": "tfidf_logreg",
+    "seed": 42,
+    "training_fraction": 1.0,
+    "validation_fraction": 0.2,
+    "vectorizer": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 1,
+      "max_features": 5000,
+      "sublinear_tf": true
+    },
+    "classifier": {
+      "C": 10.0,
+      "max_iter": 2000
+    }
+  },
+  "app_version": "1.0.1",
+  "trained_at": "2026-12-24T19:37:16+00:00",
+  "git_sha": "4fb6acff6b4ef17e948e6ea2441162f67c8e4e9a",
+  "git_branch": "main",
+  "git_dirty": false,
+  "data_version": "synthetic-v1.0",
+  "data_sha256": "34f71ed7c309e563236088128668f702c98db2a0e15efa6ea62df2553f8b555a",
+  "golden_sha256": "d0d44db4492c7da7c0781cd8beb9a6c922932c377c26b2e54e255a6f29ed3f8d",
+  "n_train": 560,
+  "n_val": 140,
+  "val_accuracy": 1.0,
+  "val_macro_f1": 1.0,
+  "model_size_kb": 103.9,
+  "train_time_s": 0.0357,
+  "golden": {
+    "accuracy": 0.9667,
+    "macro_f1": 0.9664,
+    "min_class_recall": 0.8333,
+    "p95_latency_ms": 1.502,
+    "mean_confidence": 0.8693
+  },
+  "offline_gate": "PASS",
+  "mlflow_run_id": "176ca071e9cb4f389091df7dbae5ef95"
+}
